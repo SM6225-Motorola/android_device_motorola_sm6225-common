@@ -50,7 +50,7 @@ target=`getprop ro.board.platform`
 #
 # Override USB default composition
 #
-if [ "$(getprop ro.build.type)" != "user" ]; then
+if false; then
   # If USB persist config not set, set default configuration
   if [ "$(getprop persist.vendor.usb.config)" == "" ]; then
     if [ "$esoc_name" != "" ]; then

@@ -118,3 +118,10 @@ sh_binary {
     src: "init.qti.early_init.sh",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.qcom.usb.sh.devon",
+    src: "init.qcom.usb.sh",
+    filename: "init.qcom.usb.sh",
+    vendor: true,
+}

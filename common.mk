@@ -340,7 +340,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     init.qcom.usb.rc \
-    init.qcom.usb.sh
+    init.qcom.usb.sh.devon
 
 # Vendor service manager
 PRODUCT_PACKAGES += \

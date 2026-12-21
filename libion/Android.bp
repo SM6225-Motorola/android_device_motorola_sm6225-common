@@ -1,0 +1,15 @@
+// Audio stack need libion
+
+cc_library_shared {
+    name: "libion",
+    vendor: true,
+    compile_multilib: "both",
+    srcs: ["libion.c"],
+    cflags: [
+        "-DLIBION_USE_LIBC",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    shared_libs: ["liblog"],
+}

@@ -44,6 +44,16 @@ firmware_directories /vendor/firmware_mnt/image/
 /dev/kgsl-2d0             0666   root       root
 /dev/kgsl-2d1             0666   root       root
 /dev/ion                  0664   system     system
+# Needed for 5.15
+/dev/dma_heap/qcom,system            0444   system     system
+/dev/dma_heap/qcom,system-uncached   0444   system     system
+/dev/dma_heap/qcom,secure-pixel      0444   system     system
+/dev/dma_heap/qcom,secure-non-pixel  0444   system     system
+/dev/dma_heap/qcom,secure-display    0444   system     system
+/dev/dma_heap/qcom,secure-cdsp       0444   system     system
+/dev/dma_heap/qcom,user-contig       0444   system     system
+/dev/dma_heap/qcom,qseecom           0440   system     drmrpc
+/dev/dma_heap/qcom,qseecom-ta        0440   system     drmrpc
 /dev/membuf               0664   system     system
 /dev/rtc0                 0660   system     system
 /dev/smd0                 0660   system     system

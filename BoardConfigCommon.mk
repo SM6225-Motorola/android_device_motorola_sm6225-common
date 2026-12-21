@@ -76,6 +76,7 @@ TARGET_KERNEL_CONFIG := gki_defconfig vendor/bengal_GKI.config vendor/ext_config
 TARGET_KERNEL_SOURCE := kernel/motorola/sm8550
 TARGET_KERNEL_VERSION := 5.15
 KERNEL_LTO := thin
+TARGET_KERNEL_CLANG_VERSION := r596125
 
 TARGET_KERNEL_EXT_MODULE_ROOT := kernel/motorola/sm8550-modules
 TARGET_KERNEL_EXT_MODULES := \

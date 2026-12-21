@@ -51,7 +51,6 @@ ODM_MANIFEST_FILES := $(COMMON_PATH)/manifest-qva.xml
 # Kernel
 BOARD_BOOT_HEADER_VERSION ?= 3
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE := \
     androidboot.console=ttyMSM0 \
@@ -85,6 +84,7 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/securemsm-kernel \
     qcom/opensource/dataipa/drivers/platform/msm \
     qcom/opensource/graphics-kernel \
+    qcom/opensource/wlan-fogona/platform \
     qcom/opensource/datarmnet/core \
     qcom/opensource/display-drivers-fogona/msm \
     qcom/opensource/video-driver-fogona \

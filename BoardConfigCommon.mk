@@ -58,7 +58,7 @@ BOARD_KERNEL_CMDLINE := \
     androidboot.hardware=qcom \
     androidboot.memcg=1 \
     console=ttyMSM0,115200n8 \
-    earlycon=msm_geni_serial,0x4a90000 \
+    earlycon=qcom_geni,0x4a90000 \
     loop.max_part=7 \
     service_locator.enable=1 \
     swiotlb=2048 \
@@ -73,7 +73,6 @@ BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
-BOARD_USES_GENERIC_KERNEL_IMAGE := true
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/bengal_GKI.config vendor/ext_config/moto-bengal-515.config
 TARGET_KERNEL_SOURCE := kernel/motorola/sm8550
 TARGET_KERNEL_VERSION := 5.15
@@ -86,7 +85,6 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/securemsm-kernel \
     qcom/opensource/dataipa/drivers/platform/msm \
     qcom/opensource/graphics-kernel \
-    qcom/opensource/wlan/platform \
     qcom/opensource/datarmnet/core \
     qcom/opensource/display-drivers-fogona/msm \
     qcom/opensource/video-driver-fogona \
@@ -119,12 +117,12 @@ TARGET_KERNEL_EXT_MODULES := \
     motorola/drivers/watchdog_cpu_ctx \
     motorola/drivers/input/touchscreen/nova_0flash_mmi \
     motorola/drivers/input/touchscreen/focaltech_0flash_v2_mmi \
-    motorola/drivers/input/touchscreen/ili9882_mmi
+    motorola/drivers/input/touchscreen/ili9882_mmi \
     motorola/drivers/power/mmi_discrete_charger \
     motorola/drivers/power/qpnp_adaptive_charge \
     motorola/drivers/power/sgm4154x_chg_mmi \
     motorola/drivers/power/rt9471_chg_mmi \
-    motorola/drivers/usb/typec/mmi_tcpc \
+    motorola/drivers/usb/typec/mmi_tcpc
 
 # Partitions
 -include vendor/lineage/config/BoardConfigReservedSize.mk

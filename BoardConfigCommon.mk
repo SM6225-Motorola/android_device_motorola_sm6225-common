@@ -51,6 +51,7 @@ ODM_MANIFEST_FILES := $(COMMON_PATH)/manifest-qva.xml
 # Kernel
 BOARD_BOOT_HEADER_VERSION ?= 3
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE := \
     androidboot.console=ttyMSM0 \
@@ -59,51 +60,71 @@ BOARD_KERNEL_CMDLINE := \
     console=ttyMSM0,115200n8 \
     earlycon=msm_geni_serial,0x4a90000 \
     loop.max_part=7 \
-    lpm_levels.sleep_disabled=1 \
-    msm_rtb.filter=0x237 \
     service_locator.enable=1 \
-    swiotlb=2048
+    swiotlb=2048 \
+    qcom_geni_serial.con_enabled=0 \
+    firmware_class.path=/vendor/firmware_mnt/image,/vendor/firmware \
+    androidboot.selinux=permissive \
+    androidboot.usbcontroller=4e00000.dwc3 \
+    ignore_loglevel \
+    log_buf_len=4M \
+    androidboot.first_stage_console=2
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
-TARGET_KERNEL_CONFIG := vendor/bengal-perf_defconfig vendor/ext_config/moto-bengal.config
-TARGET_KERNEL_SOURCE := kernel/motorola/sm6225
+BOARD_USES_GENERIC_KERNEL_IMAGE := true
+TARGET_KERNEL_CONFIG := gki_defconfig vendor/bengal_GKI.config vendor/ext_config/moto-bengal-515.config
+TARGET_KERNEL_SOURCE := kernel/motorola/sm8550
+TARGET_KERNEL_VERSION := 5.15
+KERNEL_LTO := thin
 
-# Kernel Modules - Audio
-TARGET_MODULE_ALIASES += \
-    adsp_loader_dlkm.ko:audio_adsp_loader.ko \
-    apr_dlkm.ko:audio_apr.ko \
-    bolero_cdc_dlkm.ko:audio_bolero_cdc.ko \
-    machine_dlkm.ko:audio_machine_bengal.ko \
-    mbhc_dlkm.ko:audio_mbhc.ko \
-    native_dlkm.ko:audio_native.ko \
-    pinctrl_lpi_dlkm.ko:audio_pinctrl_lpi.ko \
-    platform_dlkm.ko:audio_platform.ko \
-    pm2250_spmi_dlkm.ko:audio_pm2250_spmi.ko \
-    q6_dlkm.ko:audio_q6.ko \
-    q6_notifier_dlkm.ko:audio_q6_notifier.ko \
-    q6_pdr_dlkm.ko:audio_q6_pdr.ko \
-    rouleur_dlkm.ko:audio_rouleur.ko \
-    rouleur_slave_dlkm.ko:audio_rouleur_slave.ko \
-    rx_macro_dlkm.ko:audio_rx_macro.ko \
-    snd_event_dlkm.ko:audio_snd_event.ko \
-    aw882xx_dlkm.ko:audio_snd_soc_aw882xx.ko \
-    stub_dlkm.ko:audio_stub.ko \
-    swr_dlkm.ko:audio_swr.ko \
-    swr_ctrl_dlkm.ko:audio_swr_ctrl.ko \
-    tx_macro_dlkm.ko:audio_tx_macro.ko \
-    usf_dlkm.ko:audio_usf.ko \
-    va_macro_dlkm.ko:audio_va_macro.ko \
-    wcd937x_dlkm.ko:audio_wcd937x.ko \
-    wcd937x_slave_dlkm.ko:audio_wcd937x_slave.ko \
-    wcd9xxx_dlkm.ko:audio_wcd9xxx.ko \
-    wcd_core_dlkm.ko:audio_wcd_core.ko \
-    wsa881x_analog_dlkm.ko:audio_wsa881x_analog.ko
-
-# Kernel Modules - WLAN
-TARGET_MODULE_ALIASES += \
-    wlan.ko:qca_cld3_wlan.ko
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/motorola/sm8550-modules
+TARGET_KERNEL_EXT_MODULES := \
+    qcom/opensource/mmrm-driver \
+    qcom/opensource/mm-drivers/msm_ext_display \
+    qcom/opensource/securemsm-kernel \
+    qcom/opensource/dataipa/drivers/platform/msm \
+    qcom/opensource/graphics-kernel \
+    qcom/opensource/wlan/platform \
+    qcom/opensource/datarmnet/core \
+    qcom/opensource/display-drivers-fogona/msm \
+    qcom/opensource/video-driver-fogona \
+    qcom/opensource/camera-kernel-fogona \
+    qcom/opensource/audio-kernel-devon \
+    qcom/opensource/bt-kernel \
+    qcom/opensource/wlan-fogona/qcacld-3.0 \
+    motorola/drivers/mmi_annotate \
+    motorola/drivers/sensors \
+    motorola/drivers/misc/utag \
+    motorola/drivers/misc/mmi_sys_temp \
+    motorola/drivers/input/misc/qpnp_power_on_mmi \
+    motorola/drivers/usb/typec/adapter_class \
+    motorola/drivers/power/mmi_qc3p_wt6670f \
+    motorola/drivers/power/cw2217b_fg_mmi \
+    motorola/drivers/power/sm5602_fg_mmi \
+    motorola/drivers/regulator/wl2864c \
+    motorola/drivers/backlight/aw99703 \
+    motorola/drivers/backlight/lm3697 \
+    motorola/drivers/input/misc/fpc_fps_mmi \
+    motorola/drivers/input/misc/ets_bix_mmi \
+    motorola/drivers/mmi_info \
+    motorola/drivers/misc/aw9610x \
+    motorola/drivers/power/bq2597x_mmi_iio \
+    motorola/drivers/power/mmi_discrete_turbo_charger \
+    motorola/drivers/power/mmi_charger \
+    motorola/drivers/misc/ldo_vibrator_mmi \
+    motorola/drivers/nfc/st21nfc \
+    motorola/drivers/tzlog_dump \
+    motorola/drivers/watchdog_cpu_ctx \
+    motorola/drivers/input/touchscreen/nova_0flash_mmi \
+    motorola/drivers/input/touchscreen/focaltech_0flash_v2_mmi \
+    motorola/drivers/input/touchscreen/ili9882_mmi
+    motorola/drivers/power/mmi_discrete_charger \
+    motorola/drivers/power/qpnp_adaptive_charge \
+    motorola/drivers/power/sgm4154x_chg_mmi \
+    motorola/drivers/power/rt9471_chg_mmi \
+    motorola/drivers/usb/typec/mmi_tcpc \
 
 # Partitions
 -include vendor/lineage/config/BoardConfigReservedSize.mk

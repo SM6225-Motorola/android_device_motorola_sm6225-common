@@ -73,7 +73,7 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/bengal_GKI.config vendor/ext_config/moto-bengal-515.config
-TARGET_KERNEL_SOURCE := kernel/motorola/sm8550
+TARGET_KERNEL_SOURCE := kernel/motorola/sm6225-5.15
 TARGET_KERNEL_VERSION := 5.15
 KERNEL_LTO := thin
 TARGET_KERNEL_CLANG_VERSION := r596125
@@ -83,21 +83,21 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
     TARGET_BUILD_VARIANT=$(TARGET_BUILD_VARIANT) \
     LOCALVERSION=
 
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/motorola/sm8550-modules
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/motorola/sm6225-5.15-modules
 TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/mmrm-driver \
     qcom/opensource/mm-drivers/msm_ext_display \
     qcom/opensource/securemsm-kernel \
     qcom/opensource/dataipa/drivers/platform/msm \
     qcom/opensource/graphics-kernel \
-    qcom/opensource/wlan-fogona/platform \
+    qcom/opensource/wlan/platform \
     qcom/opensource/datarmnet/core \
-    qcom/opensource/display-drivers-fogona/msm \
-    qcom/opensource/video-driver-fogona \
-    qcom/opensource/camera-kernel-fogona \
+    qcom/opensource/display-drivers/msm \
+    qcom/opensource/video-driver \
+    qcom/opensource/camera-kernel \
     qcom/opensource/audio-kernel-devon \
     qcom/opensource/bt-kernel \
-    qcom/opensource/wlan-fogona/qcacld-3.0 \
+    qcom/opensource/wlan/qcacld-3.0 \
     motorola/drivers/mmi_annotate \
     motorola/drivers/sensors \
     motorola/drivers/misc/utag \

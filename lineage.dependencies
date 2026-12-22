@@ -4,15 +4,15 @@
     "target_path": "hardware/motorola"
   },
   {
-    "repository": "android_kernel_motorola_sm6225_515",
-    "target_path": "kernel/motorola/sm8550"
+    "repository": "android_kernel_motorola_sm6225-5.15",
+    "target_path": "kernel/motorola/sm6225-5.15"
   },
   {
-    "repository": "android_kernel_motorola_sm6225-devicetrees_515",
-    "target_path": "kernel/motorola/sm8550-devicetrees"
+    "repository": "android_kernel_motorola_sm6225-5.15-devicetrees",
+    "target_path": "kernel/motorola/sm6225-5.15-devicetrees"
   },
   {
-    "repository": "android_kernel_motorola_sm6225-modules_515",
-    "target_path": "kernel/motorola/sm8550-modules"
+    "repository": "android_kernel_motorola_sm6225-5.15-modules",
+    "target_path": "kernel/motorola/sm6225-5.15-modules"
   }
 ]

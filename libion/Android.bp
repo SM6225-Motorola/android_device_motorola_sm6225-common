@@ -1,7 +1,9 @@
 // Audio stack need libion
 
 cc_library_shared {
-    name: "libion",
+    name: "libion.devon",
+    stem: "libion",
+    overrides: ["libion"],
     vendor: true,
     compile_multilib: "both",
     srcs: ["libion.c"],

@@ -179,6 +179,10 @@ PRODUCT_PACKAGES += \
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
+# Libion
+PRODUCT_PACKAGES += \
+    libion.devon
+
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \

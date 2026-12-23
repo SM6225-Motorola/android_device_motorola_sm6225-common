@@ -3,8 +3,7 @@
 cc_library_shared {
     name: "libion.devon",
     stem: "libion",
-    overrides: ["libion"],
-    vendor: true,
+    device_specific: true,
     compile_multilib: "both",
     srcs: ["libion.c"],
     cflags: [
